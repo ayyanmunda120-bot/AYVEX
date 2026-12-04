@@ -1,0 +1,380 @@
+
+/* ================= ABOUT PAGE ================= */
+
+.about-hero {
+    min-height: 390px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #faf8f4;
+    padding: 70px 20px;
+}
+
+.about-hero-content {
+    max-width: 800px;
+}
+
+.about-small-heading,
+.section-label {
+    color: #b08d57;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.about-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 7vw, 78px);
+    font-weight: 500;
+    color: #111;
+    margin: 18px 0;
+    letter-spacing: 3px;
+}
+
+.about-hero h1 span,
+.who-section h2 span,
+.promise-section h2 span,
+.values-section h2 span {
+    color: #b08d57;
+}
+
+.gold-line {
+    height: 2px;
+    width: 65px;
+    background: #b08d57;
+    margin: 20px auto;
+}
+
+.about-hero-content > p {
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    color: #222;
+}
+
+.hero-description {
+    display: block;
+    color: #777;
+    font-size: 13px;
+    margin-top: 18px;
+    line-height: 1.8;
+}
+
+
+/* ================= WHO WE ARE ================= */
+
+.who-section {
+    max-width: 900px;
+    margin: auto;
+    padding: 100px 25px;
+    text-align: center;
+}
+
+.who-section h2,
+.promise-section h2,
+.values-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 5vw, 48px);
+    font-weight: 500;
+    color: #111;
+    margin: 20px 0;
+}
+
+.who-section p {
+    color: #777;
+    font-size: 14px;
+    line-height: 2;
+    margin: 15px auto;
+    max-width: 780px;
+}
+
+
+/* ================= PROMISE ================= */
+
+.promise-section {
+    background: #faf8f4;
+    padding: 90px 6%;
+    text-align: center;
+}
+
+.promise-intro {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 600px;
+    margin: 0 auto 45px;
+}
+
+.promise-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.promise-card {
+    background: #fff;
+    padding: 38px 25px;
+    border: 1px solid #eee7dc;
+    transition: 0.35s ease;
+    text-align: center;
+}
+
+.promise-card:hover {
+    transform: translateY(-8px);
+    border-color: #b08d57;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+}
+
+.promise-icon {
+    font-size: 32px;
+    color: #b08d57;
+    margin-bottom: 20px;
+}
+
+.card-number {
+    display: block;
+    color: #b08d57;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.promise-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 15px;
+}
+
+.promise-card p {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.9;
+}
+
+
+/* ================= MISSION & VISION ================= */
+
+.mission-section {
+    padding: 100px 7%;
+    text-align: center;
+}
+
+.mission-grid {
+    max-width: 1100px;
+    margin: 45px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.mission-card {
+    padding: 45px 35px;
+    border: 1px solid #e9e1d5;
+    text-align: left;
+    position: relative;
+}
+
+.mission-card span {
+    color: #b08d57;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.mission-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    font-weight: 500;
+    color: #111;
+    margin: 20px 0;
+}
+
+.mission-card p {
+    font-size: 13px;
+    color: #777;
+    line-height: 2;
+}
+
+
+/* ================= VALUES ================= */
+
+.values-section {
+    background: #faf8f4;
+    padding: 90px 7%;
+    text-align: center;
+}
+
+.values-list {
+    max-width: 1050px;
+    margin: 45px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    text-align: left;
+}
+
+.value-item {
+    background: #fff;
+    padding: 28px;
+    border-left: 2px solid #b08d57;
+    transition: 0.3s ease;
+}
+
+.value-item:hover {
+    transform: translateX(6px);
+}
+
+.value-item span {
+    color: #b08d57;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.value-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    color: #222;
+    margin: 10px 0;
+}
+
+.value-item p {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.8;
+}
+
+
+/* ================= FINAL SECTION ================= */
+
+.about-final {
+    text-align: center;
+    padding: 100px 20px;
+    background: #fff;
+}
+
+.about-final > span {
+    color: #b08d57;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.about-final h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 500;
+    color: #111;
+    line-height: 1.35;
+    margin: 25px 0;
+}
+
+.about-final p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.about-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 28px;
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    transition: 0.3s;
+}
+
+.about-button:hover {
+    background: #b08d57;
+    color: #fff;
+}
+
+
+/* ================= ANIMATION ================= */
+
+.about-hero-content,
+.who-section,
+.promise-card,
+.mission-card,
+.value-item,
+.about-final {
+    animation: aboutFade 0.8s ease both;
+}
+
+@keyframes aboutFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 850px) {
+
+    .promise-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .about-hero {
+        min-height: 320px;
+        padding: 55px 18px;
+    }
+
+    .about-hero h1 {
+        font-size: 46px;
+    }
+
+    .promise-grid,
+    .mission-grid,
+    .values-list {
+        grid-template-columns: 1fr;
+    }
+
+    .who-section,
+    .mission-section,
+    .values-section,
+    .promise-section {
+        padding: 65px 20px;
+    }
+
+    .mission-card {
+        padding: 30px 23px;
+    }
+
+    .promise-card {
+        padding: 30px 20px;
+    }
+
+}
+
+
+
+.about-hidden {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.about-visible {
+    opacity: 1;
+    transform: translateY(0);
+}

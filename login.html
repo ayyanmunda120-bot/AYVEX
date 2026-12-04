@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AYVEX | Account</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="login-header">
+        <a href="index.html" class="logo">AYVEX<span>.</span></a>
+        <a href="index.html" class="home-link">Back to Home</a>
+    </header>
+
+    <main class="login-wrapper">
+
+        <div class="login-card">
+
+            <div class="heading">
+                <span>WELCOME TO AYVEX</span>
+                <h1 id="form-title">Welcome Back</h1>
+                <p id="form-description">Login to your AYVEX account.</p>
+            </div>
+
+            <div class="tabs">
+                <button type="button" id="login-tab" class="tab active">
+                    Login
+                </button>
+
+                <button type="button" id="signup-tab" class="tab">
+                    Sign Up
+                </button>
+            </div>
+
+            <form id="auth-form">
+
+                <div class="input-box" id="name-box">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name">
+                </div>
+
+                <div class="input-box">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-box">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter password" minlength="6" required>
+                </div>
+
+                <div class="input-box" id="confirm-box">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirm-password" placeholder="Confirm your password">
+                </div>
+
+                <div class="forgot">
+                    <button type="button" id="forgot-btn">Forgot Password?</button>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    Login to Account
+                </button>
+
+            </form>
+
+            <div class="or-divider">
+                <span></span>
+                <p>OR CONTINUE WITH</p>
+                <span></span>
+            </div>
+
+            <button type="button" class="google-btn" id="google-btn">
+                <svg viewBox="0 0 48 48" width="19" height="19" aria-hidden="true">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.73 7.18l7.72 5.99c4.51-4.16 7.05-10.29 7.05-17.64z"/>
+                    <path fill="#FBBC05" d="M10.54 28.59A14.5 14.5 0 0 1 9.77 24c0-1.59.27-3.13.77-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.98-6.19z"/>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.81l-7.72-5.99c-2.14 1.44-4.89 2.3-8.19 2.3-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+                Continue with Google
+            </button>
+
+            <button type="button" class="facebook-btn" id="facebook-btn">
+                <i class="fa-brands fa-facebook-f"></i>
+                Continue with Facebook
+            </button>
+
+            <p id="message" class="message"></p>
+
+            <p class="terms">
+                By continuing, you agree to our
+                <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+            </p>
+
+        </div>
+
+    </main>
+
+    <script type="module" src="login.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+ <!-- SEARCH BOX -->
+
+    <div class="search-box" id="search-box">
+
+        <input type="text" placeholder="Search luxury watches..." id="search-input">
+
+        <button id="search-submit" aria-label="Submit search">
+            <i class="bi bi-search"></i>
+        </button>
+
+    </div>
+
+</header>

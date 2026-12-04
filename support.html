@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AYVEX | Customer Support</title>
+
+    <!-- ORIGINAL HOME PAGE CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- SUPPORT PAGE CSS -->
+    <link rel="stylesheet" href="support.css">
+
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= TOP BAR ================= -->
+
+<div class="top-bar" id="top-bar">
+
+    <div class="top-item">
+        <i class="bi bi-gem"></i>
+        <span>Premium Luxury Watches</span>
+    </div>
+
+    <div class="top-divider"></div>
+
+    <div class="top-item">
+        <i class="bi bi-truck"></i>
+        <span>Free Global Delivery</span>
+    </div>
+
+    <div class="top-divider"></div>
+
+    <div class="top-item">
+        <i class="bi bi-shield-check"></i>
+        <span>2 Years International Warranty</span>
+    </div>
+
+    <div class="social-icons">
+        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+        <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+    </div>
+
+</div>
+
+
+<!-- ================= MAIN NAVBAR ================= -->
+
+<header class="main-header" id="main-header">
+
+    <div class="navbar-container">
+
+        <!-- AYVEX LOGO -->
+
+        <a href="index.html" class="brand-logo" id="brand-logo">
+            AYVEX
+
+            <span>
+                <i></i>
+                LUXURY WATCHES
+                <i></i>
+            </span>
+        </a>
+
+
+        <!-- NAVIGATION LINKS -->
+
+        <nav class="main-nav" id="main-nav">
+
+            <a href="index.html" class="nav-link">Home</a>
+
+            <a href="support.html" class="nav-link active">Support</a>
+
+            <a href="about.html" class="nav-link">About Us</a>
+
+            <a href="contact.html" class="nav-link">Contact Us</a>
+
+            <a href="waranty.html" class="nav-link">Services</a>
+
+            <a href="products.html" class="nav-link">Products</a>
+
+        </nav>
+
+
+        <!-- RIGHT SIDE ICONS -->
+
+        <div class="nav-icons">
+
+            <button class="nav-icon search-btn"
+                    id="search-btn"
+                    aria-label="Search">
+                <i class="bi bi-search"></i>
+            </button>
+
+            <span class="icon-divider"></span>
+
+            <a href="login.html"
+               class="nav-icon"
+               aria-label="User Account">
+                <i class="bi bi-person"></i>
+            </a>
+
+            <span class="icon-divider"></span>
+
+            <!-- SHOPPING BAG -->
+
+            <button class="nav-icon bag-icon"
+                    aria-label="Shopping Bag">
+
+                <i class="bi bi-bag"></i>
+
+                <span class="bag-count">0</span>
+
+            </button>
+
+        </div>
+
+
+        <!-- MOBILE MENU BUTTON -->
+
+        <button class="menu-btn"
+                id="menu-btn"
+                aria-label="Open menu"
+                aria-expanded="false">
+
+            <i class="bi bi-list"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- SEARCH BOX -->
+
+    <div class="search-box" id="search-box">
+
+        <input type="text"
+               placeholder="Search luxury watches..."
+               id="search-input">
+
+        <button id="search-submit" aria-label="Submit search">
+            <i class="bi bi-search"></i>
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ================= SUPPORT HERO ================= -->
+
+<section class="support-hero">
+
+    <div class="support-hero-content">
+
+        <span class="support-eyebrow">AYVEX CUSTOMER CARE</span>
+
+        <h1>
+            How Can We <span>Help You?</span>
+        </h1>
+
+        <p>
+            Find answers, explore helpful guides and get assistance
+            with your AYVEX experience.
+        </p>
+
+        <div class="support-search">
+
+            <i class="bi bi-search"></i>
+
+            <input
+                type="text"
+                id="faq-search"
+                placeholder="Search your question..."
+            >
+
+            <button id="faq-search-btn">Search</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SUPPORT CATEGORIES ================= -->
+
+<section class="support-categories">
+
+    <div class="support-heading">
+
+        <span>HELP & GUIDANCE</span>
+
+        <h2>Explore Our Help Center</h2>
+
+        <p>
+            Choose a category to find the information you need.
+        </p>
+
+    </div>
+
+
+    <div class="category-grid">
+
+        <button class="category-card active" data-category="all">
+            <i class="bi bi-grid"></i>
+            <h3>All Topics</h3>
+            <p>Explore all topics</p>
+        </button>
+
+        <button class="category-card" data-category="orders">
+            <i class="bi bi-bag-check"></i>
+            <h3>Orders</h3>
+            <p>Order assistance</p>
+        </button>
+
+        <button class="category-card" data-category="shipping">
+            <i class="bi bi-truck"></i>
+            <h3>Shipping</h3>
+            <p>Delivery information</p>
+        </button>
+
+        <button class="category-card" data-category="payments">
+            <i class="bi bi-credit-card"></i>
+            <h3>Payments</h3>
+            <p>Payment assistance</p>
+        </button>
+
+        <button class="category-card" data-category="returns">
+            <i class="bi bi-arrow-counterclockwise"></i>
+            <h3>Returns</h3>
+            <p>Returns and exchanges</p>
+        </button>
+
+        <button class="category-card" data-category="warranty">
+            <i class="bi bi-shield-check"></i>
+            <h3>Warranty</h3>
+            <p>Warranty information</p>
+        </button>
+
+        <button class="category-card" data-category="account">
+            <i class="bi bi-person-circle"></i>
+            <h3>Account</h3>
+            <p>Account assistance</p>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FAQ SECTION ================= -->
+
+<section class="faq-section">
+
+    <div class="support-heading">
+
+        <span>FREQUENTLY ASKED QUESTIONS</span>
+
+        <h2>Find Your Answers</h2>
+
+        <p>
+            Some common questions about shopping with AYVEX.
+        </p>
+
+    </div>
+
+
+    <div class="faq-list" id="faq-list">
+
+        <!-- ORDERS -->
+
+        <div class="faq-item" data-category="orders">
+
+            <button class="faq-question">
+                How can I place an order?
+                <i class="bi bi-plus-lg"></i>
+            </button>
+
+            <div class="faq-answer">
+                <p>
+                    Browse our watch collection, select your preferred
+                    product and use Add to Cart or Buy Now to begin
+                    your order.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="faq-item" data-category="orders">
+
+            <button class="faq-question">
+                How can I check my order status?
+                <i class="bi bi-plus-lg"></i>
+            </button>
+
+            <div class="faq-answer">
+                <p>
+                    Check the order confirmation or tracking information
+                    provided after your purchase, when available.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- SHIPPING -->
+
+        <div class="faq-item" data-category="shipping">
+
+            <button class="faq-question">
+                How long does delivery take?
+                <i class="bi bi-plus-lg"></i>
+            </button>
+
+            <div class="faq-answer">
+                <p>
+                    Delivery time depends on your location and the
+                    shipping service. Please check the delivery details
+                    provided during your order.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="faq-item" data-category="shipping">
+
+            <button class="faq-question">
+                Do you offer international shipping?
+                <i class="bi bi-plus-lg"></i>
+            </button>
+
+            <div class="faq-answer">
+                <p>
+                    Shipping availability depends on the destinations
+                    supported by AYVEX. Contact our team to confirm
+                    your location.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- PAYMENTS -->
+
+        <div class="faq-item" data-category="payments">
+
+            <button class="faq-question">
+                Which payment methods are available?
+                <i class="bi bi-plus-lg"></i>
+            </button>
+
+            <div class="faq-answer">
+                <p>
+                    Available payment methods will be displayed during
+                    checkout.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- RETURNS -->
+
+        <div class="faq-item" data-category="returns">
+
+            <button class="faq-question">
+                Can I return or exchange a watch?
+                <i class="bi bi-plus-lg"></i>
+            </button>
+
+            <div class="faq-answer">
+                <p>
+                    Return and exchange eligibility depends on the
+                    applicable AYVEX return policy. Contact our team
+                    for assistance.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- WARRANTY -->
+
+        <div class="faq-item" data-category="warranty">
+
+            <button class="faq-question">
+                Do AYVEX watches come with a warranty?
+                <i class="bi bi-plus-lg"></i>
+            </button>
+
+            <div class="faq-answer">
+                <p>
+                    Please check the warranty information supplied
+                    with your selected watch. Coverage may vary
+                    by product.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- ACCOUNT -->
+
+        <div class="faq-item" data-category="account">
+
+            <button class="faq-question">
+                How can I create an AYVEX account?
+                <i class="bi bi-plus-lg"></i>
+            </button>
+
+            <div class="faq-answer">
+                <p>
+                    Visit the account or login page and select the
+                    sign-up option if registration is available.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <p class="no-results" id="no-results">
+        No matching questions found. Try another search.
+    </p>
+
+</section>
+
+
+<!-- ================= CONTACT SUPPORT ================= -->
+
+<section class="contact-support" id="contact">
+
+    <div class="contact-support-content">
+
+        <span>WE ARE HERE TO HELP</span>
+
+        <h2>Still Need Assistance?</h2>
+
+        <p>
+            Can't find the answer you're looking for?
+            Get in touch with the AYVEX support team.
+        </p>
+
+        <a href="contactus.html" class="support-contact-btn">
+            Contact Us
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <div class="contact-support-icon">
+        <i class="bi bi-headset"></i>
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="ayvex-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-column footer-about">
+
+            <h2>AYVEX</h2>
+
+            <p class="footer-tagline">LUXURY WATCHES</p>
+
+            <p>
+                Discover timeless elegance with AYVEX.
+                Explore watches that bring style, confidence
+                and sophistication to every moment.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+            <a href="support.html">Support</a>
+            <a href="about.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Customer Care</h3>
+
+            <a href="support.html">Help Center</a>
+            <a href="support.html">Orders</a>
+            <a href="support.html">Shipping</a>
+            <a href="support.html">Warranty</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Follow Us</h3>
+
+            <a href="#"><i class="bi bi-instagram"></i> Instagram</a>
+            <a href="#"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+            <a href="#"><i class="bi bi-tiktok"></i> TikTok</a>
+            <a href="#"><i class="bi bi-facebook"></i> Facebook</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>© 2026 AYVEX. All Rights Reserved.</p>
+
+        <p>Designed for Timeless Elegance.</p>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= CART OVERLAY ================= -->
+
+<div class="cart-overlay" id="cart-overlay"></div>
+
+
+<!-- ================= CART SIDEBAR ================= -->
+
+<div class="cart-sidebar" id="cart-sidebar">
+
+    <div class="cart-header">
+
+        <h2>Shopping Bag</h2>
+
+        <button id="close-cart" aria-label="Close Cart">
+            &times;
+        </button>
+
+    </div>
+
+    <div class="cart-items" id="cart-items">
+
+        <p class="empty-cart">
+            Your shopping bag is empty.
+        </p>
+
+    </div>
+
+    <div class="cart-footer">
+
+        <div class="cart-subtotal">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">Rs. 0</strong>
+        </div>
+
+        <button class="checkout-btn" id="checkout-btn">
+            Proceed to Checkout
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="support.js"></script>
+
+</body>
+</html>

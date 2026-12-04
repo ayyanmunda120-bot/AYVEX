@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYVEX | Order Confirmation</title>
+
+    <link rel="stylesheet" href="order.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+    <header class="order-header">
+        <a href="index.html" class="logo">AYVEX</a>
+        <span>LUXURY WATCHES</span>
+    </header>
+
+    <main class="order-container">
+
+        <section class="order-form-section" id="order-form-section">
+
+            <div class="section-heading">
+                <span>AYVEX EXCLUSIVE COLLECTION</span>
+                <h1>Complete Your Order</h1>
+                <p>Please provide your delivery information below.</p>
+            </div>
+
+            <!-- PRODUCT DETAILS -->
+            <div class="product-box">
+                <div class="product-image">
+                    <img id="product-image" src="images/order-watch.jpg" alt="Selected Watch">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-label">YOUR SELECTED ITEM</span>
+                    <h2 id="product-name">Luxury Watch</h2>
+                    <p>Premium AYVEX Collection</p>
+                    <h3 id="product-price">Rs. 0</h3>
+                </div>
+            </div>
+
+            <!-- CUSTOMER FORM -->
+            <form id="order-form">
+
+                <h2>Delivery Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label>Full Name</label>
+                        <input type="text" id="customer-name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="customer-phone" placeholder="03XXXXXXXXX" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Province</label>
+                        <select id="province" required>
+                            <option value="">Select Province</option>
+                            <option>Punjab</option>
+                            <option>Sindh</option>
+                            <option>KPK</option>
+                            <option>Balochistan</option>
+                            <option>Islamabad</option>
+                            <option>Gilgit Baltistan</option>
+                            <option>Azad Kashmir</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="city" placeholder="Enter your city" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Area</label>
+                        <input type="text" id="area" placeholder="Enter your area" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Complete Address</label>
+                        <textarea id="address" placeholder="House number, street, landmark..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Postal Code</label>
+                        <input type="text" id="postal-code" placeholder="Postal code">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select id="payment-method" required>
+                            <option value="Cash on Delivery">Cash on Delivery</option>
+                            <option value="EasyPaisa">EasyPaisa</option>
+                            <option value="JazzCash">JazzCash</option>
+                            <option value="Meezan Bank">Meezan Bank</option>
+                            <option value="Bank Al Habib">Bank Al Habib</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="total-box">
+                    <span>Total Amount</span>
+                    <strong id="total-price">Rs. 0</strong>
+                </div>
+
+                <button type="submit" class="confirm-btn">
+                    CONFIRM ORDER <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </form>
+        </section>
+
+        <!-- CONFIRMATION SECTION -->
+        <section class="success-section" id="success-section" hidden>
+
+            <div class="success-tick">
+                <i class="bi bi-check-lg"></i>
+            </div>
+
+            <h1>AYVEX</h1>
+
+            <p class="thankyou-label">THANK YOU FOR CHOOSING AYVEX</p>
+
+            <h2>Thank You!</h2>
+
+            <p class="success-message">
+                Your order details have been confirmed.
+                We appreciate your trust in AYVEX.
+            </p>
+
+            <!-- RECEIPT -->
+            <div class="receipt" id="receipt">
+
+                <div class="receipt-header">
+                    <h2>AYVEX</h2>
+                    <p>OFFICIAL ORDER RECEIPT</p>
+                    <span id="receipt-date"></span>
+                </div>
+
+                <div class="receipt-status">
+                    <i class="bi bi-check-circle-fill"></i>
+                    ORDER CONFIRMED
+                </div>
+
+                <div class="receipt-product">
+                    <img id="receipt-image" src="images/order-watch.jpg" alt="Ordered Watch">
+
+                    <div>
+                        <h3 id="receipt-product-name">Luxury Watch</h3>
+                        <p>AYVEX Premium Collection</p>
+                        <strong id="receipt-product-price">Rs. 0</strong>
+                    </div>
+                </div>
+
+                <div class="receipt-details">
+                    <div><span>Customer</span><strong id="receipt-name"></strong></div>
+                    <div><span>Phone</span><strong id="receipt-phone"></strong></div>
+                    <div><span>Province</span><strong id="receipt-province"></strong></div>
+                    <div><span>City</span><strong id="receipt-city"></strong></div>
+                    <div><span>Area</span><strong id="receipt-area"></strong></div>
+                    <div><span>Address</span><strong id="receipt-address"></strong></div>
+                    <div><span>Postal Code</span><strong id="receipt-postal"></strong></div>
+                    <div><span>Payment</span><strong id="receipt-payment"></strong></div>
+                </div>
+
+                <div class="receipt-total">
+                    <span>Total Amount</span>
+                    <strong id="receipt-total"></strong>
+                </div>
+
+                <div class="receipt-footer">
+                    <p>Thank you for shopping with AYVEX.</p>
+                    <span>LUXURY STYLE. TIMELESS ELEGANCE.</span>
+                </div>
+
+            </div>
+
+            <button class="whatsapp-btn" id="whatsapp-btn">
+                <i class="bi bi-whatsapp"></i>
+                Send Order on WhatsApp
+            </button>
+
+            <button class="print-btn" onclick="window.print()">
+                <i class="bi bi-printer"></i>
+                Print Receipt
+            </button>
+
+            <a href="index.html" class="home-btn">Back to Home</a>
+
+        </section>
+
+    </main>
+
+    <footer class="order-footer">
+        <h2>AYVEX</h2>
+        <p>Luxury Style. Timeless Elegance.</p>
+        <span>© 2026 AYVEX. All Rights Reserved.</span>
+    </footer>
+
+    <script src="order.js"></script>
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>

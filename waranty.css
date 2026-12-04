@@ -1,0 +1,219 @@
+
+/* ==============================
+   AYVEX SERVICES PAGE
+============================== */
+
+.services-page {
+    min-height: 75vh;
+    padding: 90px 8%;
+    background: #faf8f4;
+}
+
+
+/* HEADING */
+
+.services-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 65px;
+}
+
+.services-heading > span {
+    color: #b08d57;
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+.services-heading h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    font-weight: 400;
+    margin: 15px 0;
+    color: #111;
+}
+
+.services-heading h1 strong {
+    color: #b08d57;
+    font-weight: 500;
+}
+
+.heading-line {
+    width: 65px;
+    height: 2px;
+    background: #b08d57;
+    margin: 20px auto;
+}
+
+.services-heading p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    line-height: 2;
+    color: #777;
+}
+
+
+/* TWO SERVICE CARDS */
+
+.services-container {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+
+/* CARD */
+
+.service-card {
+    position: relative;
+    display: block;
+    padding: 55px 40px;
+    min-height: 350px;
+    background: #fff;
+    border: 1px solid #e9dfd1;
+    text-decoration: none;
+    color: #111;
+    overflow: hidden;
+    transition: .4s ease;
+}
+
+
+/* GOLD BACKGROUND EFFECT */
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: #b08d5710;
+    right: -100px;
+    bottom: -130px;
+    transition: .5s ease;
+}
+
+.service-card:hover::before {
+    transform: scale(2);
+}
+
+
+/* HOVER */
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: #b08d57;
+    box-shadow: 0 20px 45px #0000000c;
+}
+
+
+/* ICON */
+
+.service-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #b08d57;
+    color: #b08d57;
+    font-size: 29px;
+    margin-bottom: 30px;
+    transition: .4s;
+}
+
+.service-card:hover .service-icon {
+    background: #b08d57;
+    color: white;
+    transform: rotateY(180deg);
+}
+
+
+/* CARD CONTENT */
+
+.service-number {
+    color: #b08d57;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.service-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.service-card p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    color: #777;
+    line-height: 2;
+    max-width: 390px;
+}
+
+
+/* CARD LINK */
+
+.service-link {
+    position: relative;
+    margin-top: 35px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #b08d57;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.service-link i {
+    transition: .3s;
+}
+
+.service-card:hover .service-link i {
+    transform: translateX(8px);
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    .services-page {
+        padding: 70px 20px;
+    }
+
+    .services-heading {
+        margin-bottom: 45px;
+    }
+
+    .services-heading h1 {
+        font-size: 43px;
+    }
+
+    .services-container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    .service-card {
+        min-height: 320px;
+        padding: 40px 30px;
+    }
+
+}
+
+@media(max-width: 400px) {
+
+    .service-card {
+        padding: 35px 23px;
+    }
+
+    .service-card h2 {
+        font-size: 30px;
+    }
+
+}

@@ -1,0 +1,431 @@
+
+/* =========================================
+   AYVEX PRODUCTS PAGE
+========================================= */
+
+.products-page {
+    background: #fff;
+    color: #151515;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* =========================================
+   NAVBAR - SAME AS HOME PAGE
+========================================= */
+
+.brand-logo {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.brand-logo span {
+    font-family: 'Montserrat', sans-serif !important;
+    letter-spacing: 3px;
+}
+
+.main-nav .nav-link {
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: #111;
+    transition: color 0.3s ease;
+}
+
+.main-nav .nav-link:hover {
+    color: #a88746;
+}
+
+.nav-icons {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.nav-icons .nav-icon {
+    color: #111;
+}
+
+.nav-icons i {
+    font-size: 18px;
+}
+
+.menu-btn {
+    font-family: 'Montserrat', sans-serif !important;
+}
+
+/* =========================================
+   PRODUCTS HEADING
+========================================= */
+
+.products-heading {
+    text-align: center;
+    padding: 55px 15px 40px;
+    background: #fff;
+}
+
+.heading-small {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: #888;
+}
+
+.products-heading h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 76px;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: 8px;
+    color: #111;
+    margin: 8px 0 0;
+}
+
+.products-heading p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    color: #777;
+    margin: 5px 0 18px;
+    letter-spacing: 0.3px;
+}
+
+.heading-line {
+    width: 55px;
+    height: 1px;
+    background: #b49a62;
+    margin: 0 auto 18px;
+}
+
+.products-heading h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    color: #222;
+}
+
+/* =========================================
+   PRODUCTS SECTION
+========================================= */
+
+.products-section {
+    width: 100%;
+    max-width: 1700px;
+    padding: 0 25px 85px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   FILTER TOOLBAR
+========================================= */
+
+.products-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 0;
+    border-top: 1px solid #ededed;
+    border-bottom: 1px solid #ededed;
+}
+
+.category-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.category-btn {
+    background: #fff;
+    border: 1px solid #d9d9d9;
+    color: #222;
+    padding: 11px 27px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: #111;
+    color: #fff;
+    border-color: #111;
+}
+
+#price-sort {
+    min-width: 195px;
+    padding: 11px 15px;
+    background: #fff;
+    border: 1px solid #ddd;
+    color: #222;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    outline: none;
+    cursor: pointer;
+}
+
+.products-count {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    color: #888;
+    margin: 20px 0;
+}
+
+/* =========================================
+   PRODUCT GRID
+========================================= */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 25px 15px;
+    align-items: stretch;
+}
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.product-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #eaeaea;
+    padding: 10px;
+    transition: all 0.35s ease;
+    animation: productShow 0.5s ease both;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    border-color: #c9b98e;
+}
+
+@keyframes productShow {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.product-image {
+    width: 100%;
+    height: 190px;
+    background: #f7f7f7;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.07);
+}
+
+/* =========================================
+   PRODUCT DETAILS
+========================================= */
+
+.product-category {
+    display: block;
+    margin-top: 13px;
+    color: #a18a5b;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.product-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #171717;
+    margin: 7px 0;
+    min-height: 39px;
+}
+
+.product-description {
+    color: #858585;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    line-height: 1.6;
+    min-height: 32px;
+    margin-bottom: 8px;
+}
+
+.product-price {
+    color: #111;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 10px 0 13px;
+}
+
+/* =========================================
+   PRODUCT BUTTONS
+========================================= */
+
+.product-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: auto;
+}
+
+.product-actions button {
+    width: 100%;
+    min-height: 37px;
+    padding: 10px 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-cart-btn {
+    background: #fff;
+    color: #111;
+    border: 1px solid #111;
+}
+
+.add-cart-btn:hover {
+    background: #111;
+    color: #fff;
+}
+
+.buy-now-btn {
+    background: #111;
+    color: #fff;
+    border: 1px solid #111;
+}
+
+.buy-now-btn:hover {
+    background: #b49a62;
+    border-color: #b49a62;
+    color: #fff;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1300px) {
+    .products-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .products-section {
+        padding: 0 14px 60px;
+    }
+
+    .products-heading {
+        padding: 40px 12px 30px;
+    }
+
+    .products-heading h1 {
+        font-size: 58px;
+        letter-spacing: 5px;
+    }
+
+    .products-toolbar {
+        align-items: flex-start;
+    }
+
+    .category-filters {
+        width: 100%;
+        gap: 7px;
+    }
+
+    .category-btn {
+        flex: 1;
+        padding: 10px 12px;
+        font-size: 9px;
+    }
+
+    #price-sort {
+        width: 100%;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px 10px;
+    }
+
+    .product-image {
+        height: 155px;
+    }
+
+    .product-card {
+        padding: 8px;
+    }
+
+    .product-name {
+        font-size: 12px;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .products-heading h1 {
+        font-size: 48px;
+        letter-spacing: 3px;
+    }
+
+    .product-image {
+        height: 125px;
+    }
+
+    .product-name {
+        font-size: 11px;
+    }
+
+    .product-description {
+        font-size: 9px;
+    }
+
+    .product-actions button {
+        font-size: 8px;
+        padding: 9px 3px;
+    }
+
+}

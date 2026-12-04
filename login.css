@@ -1,0 +1,288 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8f8f8;
+    color: #171717;
+}
+
+/* Header */
+
+.login-header {
+    height: 80px;
+    padding: 0 7%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-style: italic;
+    color: #111;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #b08d57;
+}
+
+.home-link {
+    text-decoration: none;
+    color: #555;
+    font-size: 13px;
+}
+
+.home-link:hover {
+    color: #b08d57;
+}
+
+/* Main */
+
+.login-wrapper {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 40px;
+    border: 1px solid #eeeeee;
+    box-shadow: 0 12px 40px rgba(0,0,0,.05);
+}
+
+/* Heading */
+
+.heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.heading span {
+    color: #b08d57;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+.heading p {
+    color: #888;
+    font-size: 12px;
+}
+
+/* Tabs */
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 25px;
+}
+
+.tab {
+    width: 50%;
+    padding: 13px;
+    border: none;
+    background: transparent;
+    color: #888;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.tab.active {
+    color: #b08d57;
+    border-bottom: 2px solid #b08d57;
+    font-weight: 600;
+}
+
+/* Inputs */
+
+.input-box {
+    margin-bottom: 17px;
+}
+
+.input-box label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-box input {
+    width: 100%;
+    height: 47px;
+    border: 1px solid #ddd;
+    padding: 0 13px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.input-box input:focus {
+    border-color: #b08d57;
+}
+
+#name-box,
+#confirm-box {
+    display: none;
+}
+
+/* Forgot */
+
+.forgot {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.forgot button {
+    background: none;
+    border: none;
+    color: #b08d57;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+/* Main Button */
+
+.submit-btn {
+    width: 100%;
+    height: 49px;
+    border: 1px solid #111;
+    background: #111;
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    background: #b08d57;
+    border-color: #b08d57;
+}
+
+.submit-btn:disabled,
+.google-btn:disabled,
+.facebook-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* Divider */
+
+.or-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0 20px;
+}
+
+.or-divider span {
+    height: 1px;
+    background: #eee;
+    flex: 1;
+}
+
+.or-divider p {
+    font-size: 9px;
+    color: #999;
+    letter-spacing: 1px;
+}
+
+/* Social Buttons */
+
+.google-btn,
+.facebook-btn {
+    width: 100%;
+    height: 47px;
+    background: white;
+    border: 1px solid #ddd;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: .3s;
+}
+
+.google-btn:hover,
+.facebook-btn:hover {
+    border-color: #b08d57;
+    background: #fffdf9;
+}
+
+.facebook-btn i {
+    color: #1877f2;
+    font-size: 18px;
+}
+
+/* Message */
+
+.message {
+    text-align: center;
+    font-size: 11px;
+    margin-top: 10px;
+    min-height: 18px;
+    overflow-wrap: anywhere;
+}
+
+.terms {
+    color: #999;
+    font-size: 10px;
+    text-align: center;
+    margin-top: 22px;
+    line-height: 1.8;
+}
+
+.terms a {
+    color: #b08d57;
+    text-decoration: none;
+}
+
+/* Mobile */
+
+@media(max-width: 500px) {
+    .login-header {
+        height: 70px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .login-card {
+        padding: 28px 20px;
+    }
+
+    .heading h1 {
+        font-size: 29px;
+    }
+}

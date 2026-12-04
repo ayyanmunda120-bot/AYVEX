@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYVEX | Watch Repair Service</title>
+
+<link rel="stylesheet" href="repair.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- SAME AYVEX NAVBAR PASTE HERE -->
+
+<main>
+
+<section class="repair-hero">
+
+    <span class="eyebrow">AYVEX WATCH CARE</span>
+
+    <h1>WATCH REPAIRING<br><i>EXPERIENCE</i></h1>
+
+    <p>
+        Expert attention for your timepiece.
+        Professional care, careful handling and dedicated support.
+    </p>
+
+    <a href="#repair-services" class="gold-btn">EXPLORE SERVICES</a>
+
+</section>
+
+
+<section class="services-section" id="repair-services">
+
+    <div class="section-heading">
+        <span>OUR EXPERTISE</span>
+        <h2>Watch Repair Services</h2>
+        <p>Care for every detail of your timepiece.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <i class="bi bi-gear-wide-connected"></i>
+            <h3>Machine Repair</h3>
+            <p>Inspection and repair of eligible watch movements.</p>
+        </div>
+
+        <div class="service-card">
+            <i class="bi bi-battery-charging"></i>
+            <h3>Battery Replacement</h3>
+            <p>Battery inspection and replacement services.</p>
+        </div>
+
+        <div class="service-card">
+            <i class="bi bi-watch"></i>
+            <h3>Strap Repair</h3>
+            <p>Bracelet, strap and clasp repair services.</p>
+        </div>
+
+        <div class="service-card">
+            <i class="bi bi-stars"></i>
+            <h3>Cleaning & Polishing</h3>
+            <p>Cleaning and polishing for eligible watches.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="repair-process">
+
+    <div class="section-heading">
+        <span>HOW IT WORKS</span>
+        <h2>Our Repair Process</h2>
+    </div>
+
+    <div class="process-grid">
+
+        <div class="process-item">
+            <span>01</span>
+            <h3>Submit Request</h3>
+            <p>Share your watch details and repair issue.</p>
+        </div>
+
+        <div class="process-item">
+            <span>02</span>
+            <h3>Inspection & Quote</h3>
+            <p>Our team reviews the request and confirms repair charges.</p>
+        </div>
+
+        <div class="process-item">
+            <span>03</span>
+            <h3>50% Advance</h3>
+            <p>Pay half of the approved repair charges in advance.</p>
+        </div>
+
+        <div class="process-item">
+            <span>04</span>
+            <h3>Watch Pickup</h3>
+            <p>After advance confirmation, rider pickup is arranged.</p>
+        </div>
+
+        <div class="process-item">
+            <span>05</span>
+            <h3>Repair & Return</h3>
+            <p>Your watch is repaired and delivery is scheduled.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TERMS -->
+
+<section class="repair-terms">
+
+    <div class="section-heading">
+        <span>PLEASE READ CAREFULLY</span>
+        <h2>Repairing Terms & Conditions</h2>
+    </div>
+
+    <div class="terms-list">
+
+        <div><b>01</b><p>Repairing is available only for watches purchased from AYVEX.</p></div>
+
+        <div><b>02</b><p>Valid Shipping ID and purchase proof are mandatory.</p></div>
+
+        <div><b>03</b><p>50% of the approved repair charges must be paid in advance.</p></div>
+
+        <div><b>04</b><p>After advance payment confirmation, a rider will be arranged to collect your watch.</p></div>
+
+        <div><b>05</b><p>Pickup and return timing will be scheduled according to rider availability and the confirmed repair timeline.</p></div>
+
+        <div><b>06</b><p>A one-month guarantee applies to the repair work performed, subject to inspection and applicable conditions.</p></div>
+
+        <div><b>07</b><p>New accidental damage or unrelated issues are not automatically covered by the repair guarantee.</p></div>
+
+        <div><b>08</b><p>Final repair charges will be confirmed after inspection of the watch.</p></div>
+
+    </div>
+
+</section>
+
+
+<!-- REPAIR FORM -->
+
+<section class="repair-request">
+
+    <span>AYVEX CUSTOMER CARE</span>
+
+    <h2>Request Watch Repair</h2>
+
+    <p>Tell us about your timepiece and the problem you are experiencing.</p>
+
+    <button id="open-repair-form" class="gold-btn">
+        <i class="bi bi-tools"></i> REQUEST REPAIR
+    </button>
+
+</section>
+
+
+<!-- FORM MODAL -->
+
+<div class="modal" id="repair-modal">
+
+    <div class="modal-box">
+
+        <button type="button" class="close-modal" id="close-repair">&times;</button>
+
+        <div id="repair-form-content">
+
+            <div class="form-heading">
+                <span>AYVEX WATCH CARE</span>
+                <h2>Repair Request Form</h2>
+                <p>All fields marked * are required.</p>
+            </div>
+
+            <form id="repair-form">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Full Name *</label>
+                        <input name="name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Email Address *</label>
+                        <input type="email" name="email" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Phone Number *</label>
+                        <input type="tel" name="phone" required>
+                    </div>
+
+                    <div class="field">
+                        <label>City *</label>
+                        <input name="city" required>
+                    </div>
+
+                    <div class="field full">
+                        <label>Complete Address *</label>
+                        <textarea name="address" rows="2" required></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label>Shipping ID *</label>
+                        <input name="shipping" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Watch Brand *</label>
+                        <input name="brand" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Watch Model *</label>
+                        <input name="model" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Watch Purchase Amount (Rs.) *</label>
+                        <input type="number" name="watchAmount" min="1" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Purchase Date *</label>
+                        <input type="date" name="purchaseDate" id="repair-date" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Repair Issue *</label>
+
+                        <select name="issue" required>
+                            <option value="">Select Issue</option>
+                            <option>Watch not working</option>
+                            <option>Watch not starting</option>
+                            <option>Battery replacement</option>
+                            <option>Watch losing time</option>
+                            <option>Watch running too fast</option>
+                            <option>Watch running too slow</option>
+                            <option>Machine problem</option>
+                            <option>Watch hands not moving</option>
+                            <option>Second hand stuck</option>
+                            <option>Crown not working</option>
+                            <option>Crown damaged</option>
+                            <option>Date not changing</option>
+                            <option>Time adjustment problem</option>
+                            <option>Glass broken</option>
+                            <option>Glass scratched</option>
+                            <option>Dial damaged</option>
+                            <option>Watch strap broken</option>
+                            <option>Strap loose</option>
+                            <option>Bracelet damaged</option>
+                            <option>Clasp not closing</option>
+                            <option>Water inside watch</option>
+                            <option>Moisture inside dial</option>
+                            <option>Buttons not working</option>
+                            <option>Charging problem (Smart Watch)</option>
+                            <option>Display not working (Smart Watch)</option>
+                            <option>Other issue</option>
+                        </select>
+                    </div>
+
+                    <div class="field full">
+                        <label>Additional Details *</label>
+                        <textarea name="details" rows="4" required></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label>Warranty Card Picture *</label>
+                        <input type="file" name="card" accept="image/*" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Watch Picture *</label>
+                        <input type="file" name="watchPicture" accept="image/*" required>
+                    </div>
+
+                </div>
+
+                <label class="agreement">
+                    <input type="checkbox" name="terms" required>
+                    <span>
+                        I confirm that this watch was purchased from AYVEX
+                        and I agree to the repairing terms and conditions.
+                    </span>
+                </label>
+
+                <div id="repair-error"></div>
+
+                <button type="submit" class="submit-btn">
+                    CONFIRM REPAIR REQUEST
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- RECEIPT -->
+
+        <div id="repair-receipt" class="receipt">
+
+            <div class="receipt-heading">
+                <h2>AYVEX</h2>
+                <span>WATCH REPAIR REQUEST RECEIPT</span>
+            </div>
+
+            <div class="receipt-status">
+                <i class="bi bi-check-circle-fill"></i>
+                <h3>Request Submitted</h3>
+                <p>Your repair request details have been prepared.</p>
+            </div>
+
+            <div id="repair-receipt-details"></div>
+
+            <div class="advance-note">
+                <h3>Advance Payment Information</h3>
+                <p>
+                    AYVEX will inspect your request and confirm the repair
+                    charges. 50% of the approved repair charges is payable
+                    in advance before rider pickup is arranged.
+                </p>
+            </div>
+
+            <div class="receipt-actions">
+                <button id="repair-whatsapp">
+                    <i class="bi bi-whatsapp"></i> GET WHATSAPP
+                </button>
+
+                <button id="repair-print">
+                    <i class="bi bi-printer"></i> PRINT RECEIPT
+                </button>
+            </div>
+
+            <p class="screenshot-text">
+                Take a screenshot of this receipt and send it to AYVEX on WhatsApp.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</main>
+
+<!-- SAME AYVEX FOOTER PASTE HERE -->
+
+<script src="repair.js"></script>
+
+</body>
+</html>

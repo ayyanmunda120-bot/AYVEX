@@ -1,0 +1,384 @@
+
+/* =================================
+   CARTIER COLLECTION
+================================= */
+
+.cartier-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #fff;
+    color: #171717;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+}
+
+.cartier-page * {
+    box-sizing: border-box;
+}
+
+/* HEADING */
+
+.cartier-heading {
+    width: 100%;
+    text-align: center;
+    padding: 55px 20px 45px;
+    background: #fff;
+}
+
+.cartier-logo-circle {
+    width: 125px;
+    height: 125px;
+    border: 1px solid #d5bd91;
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+    animation: cartierFloat 4s ease-in-out infinite;
+}
+
+.cartier-logo-circle img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+}
+
+@keyframes cartierFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+.cartier-small-text {
+    color: #a18449;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.cartier-heading h1 {
+    color: #111;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin: 0 0 12px;
+}
+
+.cartier-description {
+    color: #777;
+    font-size: 12px;
+    letter-spacing: .5px;
+    line-height: 1.8;
+}
+
+/* PRODUCTS SECTION */
+
+.cartier-products-section {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 25px 5% 85px;
+}
+
+/* FILTER BAR */
+
+.cartier-filter-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.cartier-gender-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cartier-filter-btn {
+    background: #fff;
+    color: #222;
+    border: 1px solid #d9d9d9;
+    padding: 11px 22px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.cartier-filter-btn:hover,
+.cartier-filter-btn.active {
+    background: #111;
+    color: #fff;
+    border-color: #111;
+}
+
+#cartier-sort {
+    min-width: 180px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #ddd;
+    outline: none;
+    background: #fff;
+    color: #222;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.cartier-result-count {
+    font-size: 11px;
+    color: #777;
+    margin-bottom: 22px;
+}
+
+/* PRODUCT GRID */
+
+.cartier-products-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 25px 18px;
+}
+
+.cartier-product-card {
+    width: 100%;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #ededed;
+    transition: all .35s ease;
+    overflow: hidden;
+}
+
+.cartier-product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.09);
+}
+
+/* IMAGE */
+
+.cartier-product-image {
+    width: 100%;
+    height: 230px;
+    background: #f7f7f7;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cartier-product-image img {
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    object-fit: contain;
+    transition: transform .5s ease;
+}
+
+.cartier-product-card:hover .cartier-product-image img {
+    transform: scale(1.07);
+}
+
+.cartier-product-number {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    background: #111;
+    color: #fff;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 7px 10px;
+}
+
+/* DETAILS */
+
+.cartier-product-info {
+    padding: 17px 13px;
+    text-align: left;
+}
+
+.cartier-product-info > span {
+    display: block;
+    color: #a18449;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.cartier-product-info h3 {
+    color: #171717;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+    min-height: 48px;
+    margin: 0 0 8px;
+}
+
+.cartier-product-info p {
+    color: #888;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin: 0 0 12px;
+}
+
+.cartier-product-price {
+    color: #a18449;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* BUTTONS */
+
+.cartier-product-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cartier-product-actions button {
+    width: 100%;
+    min-height: 38px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.cartier-add-cart {
+    background: #fff;
+    color: #111;
+    border: 1px solid #111;
+}
+
+.cartier-add-cart:hover {
+    background: #111;
+    color: #fff;
+}
+
+.cartier-buy-now {
+    background: #111;
+    color: #fff;
+    border: 1px solid #111;
+}
+
+.cartier-buy-now:hover {
+    background: #a18449;
+    border-color: #a18449;
+}
+
+/* NO RESULTS */
+
+.cartier-no-results {
+    display: none;
+    text-align: center;
+    padding: 60px 15px;
+    color: #777;
+    font-size: 14px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .cartier-products-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .cartier-heading {
+        padding: 40px 15px 30px;
+    }
+
+    .cartier-heading h1 {
+        font-size: 36px;
+        letter-spacing: 2px;
+    }
+
+    .cartier-logo-circle {
+        width: 105px;
+        height: 105px;
+    }
+
+    .cartier-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 12px;
+    }
+
+    .cartier-product-image {
+        height: 190px;
+    }
+
+    .cartier-filter-bar {
+        align-items: flex-start;
+    }
+
+    #cartier-sort {
+        width: 100%;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+    .cartier-products-section {
+        padding: 15px 12px 50px;
+    }
+
+    .cartier-heading h1 {
+        font-size: 29px;
+    }
+
+    .cartier-small-text {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .cartier-description {
+        font-size: 10px;
+    }
+
+    .cartier-filter-btn {
+        padding: 9px 12px;
+        font-size: 9px;
+    }
+
+    .cartier-product-image {
+        height: 155px;
+    }
+
+    .cartier-product-info {
+        padding: 12px 9px;
+    }
+
+    .cartier-product-info h3 {
+        font-size: 16px;
+        min-height: 42px;
+    }
+
+    .cartier-product-actions button {
+        font-size: 8px;
+    }
+}

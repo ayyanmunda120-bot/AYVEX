@@ -1,0 +1,423 @@
+
+/* =====================================
+   AYVEX SUPPORT PAGE
+===================================== */
+
+.support-hero {
+    background: #111;
+    min-height: 390px;
+    padding: 70px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.support-hero-content {
+    width: 100%;
+    max-width: 750px;
+}
+
+.support-eyebrow {
+    color: #b08d57;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.support-hero h1 {
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 6vw, 62px);
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.support-hero h1 span {
+    color: #d7bd91;
+    font-style: italic;
+}
+
+.support-hero p {
+    color: #ccc;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+
+/* =====================================
+   SUPPORT SEARCH
+===================================== */
+
+.support-search {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    max-width: 620px;
+    margin: auto;
+    padding: 7px 8px 7px 18px;
+    gap: 12px;
+}
+
+.support-search > i {
+    color: #b08d57;
+}
+
+.support-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+}
+
+.support-search button {
+    background: #b08d57;
+    color: #fff;
+    border: none;
+    padding: 13px 22px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.support-search button:hover {
+    background: #111;
+}
+
+
+/* =====================================
+   SECTION HEADING
+===================================== */
+
+.support-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.support-heading span {
+    color: #b08d57;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.support-heading h2 {
+    color: #111;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 39px;
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+.support-heading p {
+    color: #777;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   CATEGORY SECTION
+===================================== */
+
+.support-categories {
+    padding: 85px 7%;
+    background: #faf8f4;
+}
+
+.category-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.category-card {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 28px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: .3s;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.category-card i {
+    display: block;
+    font-size: 27px;
+    color: #b08d57;
+    margin-bottom: 15px;
+}
+
+.category-card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 8px;
+}
+
+.category-card p {
+    font-size: 10px;
+    color: #888;
+}
+
+.category-card:hover,
+.category-card.active {
+    border-color: #b08d57;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.06);
+}
+
+
+/* =====================================
+   FAQ SECTION
+===================================== */
+
+.faq-section {
+    padding: 85px 7%;
+    background: #fff;
+}
+
+.faq-list {
+    max-width: 850px;
+    margin: auto;
+}
+
+.faq-item {
+    border-bottom: 1px solid #e9e5de;
+}
+
+.faq-question {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 23px 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    cursor: pointer;
+    color: #222;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    gap: 15px;
+}
+
+.faq-question i {
+    color: #b08d57;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 35px 20px 5px;
+}
+
+.faq-answer p {
+    color: #777;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.faq-item.open .faq-answer {
+    display: block;
+}
+
+.faq-item.open .faq-question i {
+    transform: rotate(45deg);
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    color: #888;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    padding: 30px 10px;
+}
+
+
+/* =====================================
+   CONTACT SUPPORT
+===================================== */
+
+.contact-support {
+    background: #faf8f4;
+    padding: 55px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.contact-support-content {
+    max-width: 600px;
+}
+
+.contact-support-content > span {
+    color: #b08d57;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.contact-support h2 {
+    color: #111;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 500;
+    margin: 12px 0;
+}
+
+.contact-support p {
+    color: #777;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+.support-contact-btn {
+    display: inline-block;
+    background: #111;
+    color: white;
+    padding: 14px 23px;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.support-contact-btn:hover {
+    background: #b08d57;
+}
+
+.support-contact-btn i {
+    margin-left: 10px;
+}
+
+.contact-support-icon i {
+    color: #b08d57;
+    font-size: 90px;
+}
+
+
+/* =====================================
+   CART PRODUCT DESIGN
+===================================== */
+
+.cart-product {
+    padding: 20px 5px;
+    border-bottom: 1px solid #eee;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.cart-product h4 {
+    font-size: 14px;
+    color: #111;
+    margin-bottom: 8px;
+}
+
+.cart-product p {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 6px;
+}
+
+.cart-product button {
+    background: transparent;
+    border: 1px solid #b08d57;
+    color: #b08d57;
+    padding: 7px 14px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.cart-product button:hover {
+    background: #111;
+    color: white;
+    border-color: #111;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .support-hero {
+        min-height: 360px;
+        padding: 55px 18px;
+    }
+
+    .support-hero h1 {
+        font-size: 39px;
+    }
+
+    .support-search {
+        gap: 8px;
+        padding-left: 12px;
+    }
+
+    .support-search button {
+        padding: 12px;
+    }
+
+    .support-categories,
+    .faq-section {
+        padding: 60px 5%;
+    }
+
+    .support-heading h2 {
+        font-size: 32px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .category-card {
+        padding: 22px 8px;
+    }
+
+    .contact-support {
+        padding: 50px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .contact-support h2 {
+        font-size: 34px;
+    }
+
+    .contact-support-icon i {
+        font-size: 55px;
+    }
+
+    .faq-question {
+        font-size: 12px;
+    }
+
+}

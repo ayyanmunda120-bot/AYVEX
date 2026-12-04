@@ -1,0 +1,358 @@
+
+/* =================================
+   ROLEX COLLECTION PAGE
+================================= */
+
+.rolex-page {
+    background: #fff;
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    color: #171717;
+}
+
+/* NORMAL FONT - NO ITALIC */
+
+.rolex-page * {
+    font-style: normal;
+}
+
+
+/* =================================
+   ROLEX HEADING
+================================= */
+
+.rolex-heading {
+    text-align: center;
+    padding: 55px 20px 35px;
+}
+
+.rolex-logo-circle {
+    width: 125px;
+    height: 125px;
+    margin: 0 auto 22px;
+    border: 1px solid #d7bd91;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    animation: rolexFloat 4s ease-in-out infinite;
+    transition: .3s ease;
+}
+
+.rolex-logo-circle img {
+    width: 65%;
+    height: 65%;
+    object-fit: contain;
+}
+
+.rolex-logo-circle:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 30px rgba(176,141,87,0.18);
+}
+
+@keyframes rolexFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+.rolex-small-text {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #a18449;
+    margin-bottom: 10px;
+}
+
+.rolex-heading h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #171717;
+    margin-bottom: 10px;
+}
+
+.rolex-description {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.8;
+}
+
+
+/* =================================
+   FILTER SECTION
+================================= */
+
+.rolex-products-section {
+    max-width: 1450px;
+    margin: auto;
+    padding: 20px 5% 85px;
+}
+
+.rolex-filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.gender-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #333;
+    padding: 10px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #171717;
+    color: #fff;
+    border-color: #171717;
+}
+
+#rolex-sort {
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #333;
+    padding: 11px 15px;
+    min-width: 180px;
+    outline: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+}
+
+.rolex-result-count {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 22px;
+}
+
+
+/* =================================
+   PRODUCT GRID
+================================= */
+
+.rolex-products-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 25px 18px;
+}
+
+.rolex-product-card {
+    background: #fff;
+    border: 1px solid #eee;
+    overflow: hidden;
+    transition: .3s ease;
+    min-width: 0;
+}
+
+.rolex-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+}
+
+.rolex-product-image {
+    height: 220px;
+    background: #f7f7f7;
+    position: relative;
+    overflow: hidden;
+}
+
+.rolex-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+    transition: transform .5s ease;
+}
+
+.rolex-product-card:hover .rolex-product-image img {
+    transform: scale(1.07);
+}
+
+.rolex-product-number {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    background: #171717;
+    color: #fff;
+    padding: 6px 9px;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.rolex-product-info {
+    padding: 16px 13px;
+    text-align: left;
+}
+
+.rolex-product-info > span {
+    font-size: 9px;
+    color: #a18449;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.rolex-product-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 8px 0;
+    color: #171717;
+}
+
+.rolex-product-info p {
+    font-size: 10px;
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.rolex-product-price {
+    font-size: 12px;
+    font-weight: 700;
+    color: #a18449;
+    margin-bottom: 14px;
+}
+
+.rolex-product-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rolex-product-actions button {
+    width: 100%;
+    padding: 10px 7px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .7px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.rolex-add-cart {
+    background: #fff;
+    color: #171717;
+    border: 1px solid #171717;
+}
+
+.rolex-add-cart:hover {
+    background: #171717;
+    color: #fff;
+}
+
+.rolex-buy-now {
+    background: #171717;
+    color: #fff;
+    border: 1px solid #171717;
+}
+
+.rolex-buy-now:hover {
+    background: #a18449;
+    border-color: #a18449;
+}
+
+.rolex-no-results {
+    display: none;
+    text-align: center;
+    padding: 50px 10px;
+    font-size: 14px;
+    color: #777;
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 1100px) {
+    .rolex-products-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .rolex-heading {
+        padding: 40px 15px 25px;
+    }
+
+    .rolex-logo-circle {
+        width: 105px;
+        height: 105px;
+    }
+
+    .rolex-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px 12px;
+    }
+
+    .rolex-product-image {
+        height: 190px;
+    }
+
+    .rolex-filter-bar {
+        align-items: flex-start;
+    }
+
+    #rolex-sort {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .rolex-products-section {
+        padding: 15px 4% 55px;
+    }
+
+    .rolex-heading h1 {
+        font-size: 32px;
+    }
+
+    .rolex-description {
+        font-size: 11px;
+    }
+
+    .filter-btn {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    .rolex-product-image {
+        height: 155px;
+    }
+
+    .rolex-product-info {
+        padding: 12px 9px;
+    }
+
+    .rolex-product-info h3 {
+        font-size: 17px;
+    }
+
+    .rolex-product-actions button {
+        font-size: 8px;
+        padding: 9px 4px;
+    }
+}

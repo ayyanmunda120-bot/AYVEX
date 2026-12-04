@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Services | AYVEX</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="waranty.css">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="top-bar" id="top-bar">
+
+        <div class="top-item">
+            <i class="bi bi-gem"></i>
+            <span>Premium Luxury Watches</span>
+        </div>
+
+        <div class="top-divider"></div>
+
+        <div class="top-item">
+            <i class="bi bi-truck"></i>
+            <span>Free Global Delivery</span>
+        </div>
+
+        <div class="top-divider"></div>
+
+        <div class="top-item">
+            <i class="bi bi-shield-check"></i>
+            <span>Customer Care & Support</span>
+        </div>
+
+        <div class="social-icons">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+            <a href="#"><i class="bi bi-tiktok"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+        </div>
+
+    </div>
+
+
+    <header class="main-header" id="main-header">
+
+        <div class="navbar-container">
+
+            <a href="index.html" class="brand-logo" id="brand-logo">
+                AYVEX
+                <span><i></i>LUXURY WATCHES<i></i></span>
+            </a>
+
+            <nav class="main-nav" id="main-nav">
+
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="support.html" class="nav-link">Support</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+                <a href="waranty.html" class="nav-link active">Services</a>
+                <a href="products.html" class="nav-link">Products</a>
+
+            </nav>
+
+            <div class="nav-icons">
+
+                <button class="nav-icon search-btn" id="search-btn">
+                    <i class="bi bi-search"></i>
+                </button>
+
+                <div class="search-box" id="search-box">
+                    <input type="text" id="search-input"
+                    placeholder="Search watches...">
+
+                    <button id="search-submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+
+                <a href="login.html" class="nav-icon">
+                    <i class="bi bi-person"></i>
+                </a>
+
+                <button class="nav-icon bag-icon" aria-label="Shopping Bag">
+                    <i class="bi bi-bag"></i>
+                    <span class="bag-count">0</span>
+                </button>
+
+            </div>
+
+            <button class="menu-btn" id="menu-btn">
+                <i class="bi bi-list"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- SERVICES PAGE -->
+
+    <main class="services-page">
+
+        <div class="services-heading">
+
+            <span>THE AYVEX EXPERIENCE</span>
+
+            <h1>OUR <strong>SERVICES</strong></h1>
+
+            <div class="heading-line"></div>
+
+            <p>
+                Your satisfaction is our priority.
+                Explore our services and discover how
+                AYVEX takes care of your watch.
+            </p>
+
+        </div>
+
+
+        <!-- ONLY TWO SERVICE DIVS -->
+
+        <div class="services-container">
+
+            <!-- WARRANTY CARD -->
+
+            <a href="1.html" class="service-card warranty-card">
+
+                <div class="service-icon">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+
+                <span class="service-number">01 / WARRANTY</span>
+
+                <h2>Warranty Services</h2>
+
+                <p>
+                    Explore our warranty policies, understand
+                    your product coverage and submit a warranty
+                    claim for eligible watches.
+                </p>
+
+                <div class="service-link">
+                    EXPLORE WARRANTY
+                    <i class="bi bi-arrow-right"></i>
+                </div>
+
+            </a>
+
+
+            <!-- REPAIRING CARD -->
+
+            <a href="repair.html" class="service-card repairing-card">
+
+                <div class="service-icon">
+                    <i class="bi bi-tools"></i>
+                </div>
+
+                <span class="service-number">02 / REPAIRING</span>
+
+                <h2>Watch Repairing</h2>
+
+                <p>
+                    Need assistance with your watch?
+                    Submit a repair request and get guidance
+                    for eligible watches purchased from AYVEX.
+                </p>
+
+                <div class="service-link">
+                    EXPLORE REPAIRING
+                    <i class="bi bi-arrow-right"></i>
+                </div>
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- PASTE YOUR ORIGINAL HOME PAGE FOOTER HERE -->
+
+
+    <!-- EXISTING CART DRAWER -->
+
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+
+        <div class="cart-header">
+            <h2>Shopping Bag</h2>
+            <button id="close-cart">&times;</button>
+        </div>
+
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart">Your shopping bag is empty.</p>
+        </div>
+
+        <div class="cart-footer">
+
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal">Rs. 0</strong>
+            </div>
+
+            <button class="checkout-btn" id="checkout-btn">
+                Proceed to Checkout
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
