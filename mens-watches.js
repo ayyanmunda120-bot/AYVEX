@@ -1,7 +1,7 @@
-
 // =====================================
 // AYVEX MEN'S WATCHES JAVASCRIPT
 // =====================================
+
 
 // ================= PRODUCT SEARCH =================
 
@@ -10,9 +10,11 @@ const mensSearchButton = document.getElementById("search-submit");
 
 function searchMensWatches() {
 
-    const searchValue = mensSearchInput?.value
+    if (!mensSearchInput) return;
+
+    const searchValue = mensSearchInput.value
         .toLowerCase()
-        .trim() || "";
+        .trim();
 
     const watchCards = document.querySelectorAll(
         ".mens-watches-grid .trending-card"
@@ -27,34 +29,38 @@ function searchMensWatches() {
             : "none";
 
     });
+
 }
 
-// SEARCH BUTTON
+
+// ================= SEARCH BUTTON =================
+
 mensSearchButton?.addEventListener("click", function(event) {
 
     event.preventDefault();
-    event.stopImmediatePropagation();
-
     searchMensWatches();
 
 });
 
-// LIVE SEARCH
+
+// ================= LIVE SEARCH =================
+
 mensSearchInput?.addEventListener("input", searchMensWatches);
 
-// ENTER KEY SEARCH
+
+// ================= ENTER KEY SEARCH =================
+
 mensSearchInput?.addEventListener("keydown", function(event) {
 
     if (event.key === "Enter") {
 
         event.preventDefault();
-        event.stopImmediatePropagation();
-
         searchMensWatches();
 
     }
 
 });
+
 
 // ================= PRODUCT BUTTON CHECK =================
 
@@ -70,6 +76,7 @@ document.querySelectorAll(
     }
 
 });
+
 
 // IMPORTANT:
 // Mobile navbar is handled by shared script.js.

@@ -1,8 +1,7 @@
-
 (function () {
 
 /* =================================
-   OMEGA PRODUCTS - 20 WATCHES
+   OMEGA PRODUCTS - 15 WATCHES
 ================================= */
 
 const omegaProducts = [
@@ -62,7 +61,7 @@ function displayOmegaProducts() {
     if (currentSearch.trim() !== "") {
 
         filteredProducts = filteredProducts.filter(product =>
-            product.name.toLowerCase().includes(currentSearch.toLowerCase())
+            product.name.toLowerCase().includes(currentSearch.trim().toLowerCase())
         );
 
     }
@@ -211,7 +210,6 @@ document.addEventListener("click", function (event) {
     if (event.target.closest("#search-submit")) {
 
         event.preventDefault();
-        event.stopImmediatePropagation();
 
         currentSearch = omegaSearchInput?.value || "";
 
@@ -237,7 +235,6 @@ document.addEventListener("keydown", function (event) {
     ) {
 
         event.preventDefault();
-        event.stopImmediatePropagation();
 
         currentSearch = omegaSearchInput?.value || "";
 
@@ -262,6 +259,8 @@ if (omegaGrid) {
         const cartButton = event.target.closest(".omega-add-cart");
 
         if (!cartButton) return;
+
+        event.preventDefault();
 
         const productId = Number(cartButton.dataset.productId);
 
@@ -304,6 +303,8 @@ if (omegaGrid) {
 
         if (!buyButton) return;
 
+        event.preventDefault();
+
         const productId = Number(buyButton.dataset.productId);
 
         const product = omegaProducts.find(item =>
@@ -321,7 +322,14 @@ if (omegaGrid) {
         const checkoutURL =
             "order.html?" + params.toString();
 
-        // LOGIN PROTECTION
+        /*
+           LOGGED-IN USER:
+           Directly opens order.html
+
+           GUEST USER:
+           Opens login.html and preserves
+           the selected product checkout URL.
+        */
 
         if (
             typeof window.ayvexHandleProtectedAction === "function"

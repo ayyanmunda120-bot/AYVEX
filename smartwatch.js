@@ -1,4 +1,3 @@
-
 // =====================================
 // AYVEX MEN'S WATCHES JAVASCRIPT
 // =====================================
@@ -10,6 +9,8 @@ const mensSearchInput = document.getElementById("search-input");
 const mensSearchButton = document.getElementById("search-submit");
 
 function searchMensWatches() {
+
+    if (!mensSearchInput) return;
 
     const searchValue = mensSearchInput.value
         .toLowerCase()
@@ -23,18 +24,16 @@ function searchMensWatches() {
 
         const productName = card.innerText.toLowerCase();
 
-        if (productName.includes(searchValue)) {
-            card.style.display = "";
-        } else {
-            card.style.display = "none";
-        }
+        card.style.display = productName.includes(searchValue)
+            ? ""
+            : "none";
 
     });
 
 }
 
 
-// SEARCH BUTTON
+// ================= SEARCH BUTTON =================
 
 mensSearchButton?.addEventListener("click", function(event) {
 
@@ -44,42 +43,23 @@ mensSearchButton?.addEventListener("click", function(event) {
 });
 
 
-// LIVE SEARCH
+// ================= LIVE SEARCH =================
 
 mensSearchInput?.addEventListener("input", searchMensWatches);
 
 
-// ENTER KEY SEARCH
+// ================= ENTER KEY SEARCH =================
 
 mensSearchInput?.addEventListener("keydown", function(event) {
 
     if (event.key === "Enter") {
+
         event.preventDefault();
         searchMensWatches();
+
     }
 
 });
-
-
-// ================= MOBILE NAVBAR =================
-
-const mensMenuBtn = document.getElementById("menu-btn");
-const mensMainNav = document.getElementById("main-nav");
-
-if (mensMenuBtn && mensMainNav) {
-
-    mensMenuBtn.addEventListener("click", function() {
-
-        const opened = mensMainNav.classList.toggle("show");
-
-        mensMenuBtn.setAttribute(
-            "aria-expanded",
-            String(opened)
-        );
-
-    });
-
-}
 
 
 // ================= PRODUCT CARD CHECK =================
@@ -99,6 +79,6 @@ document.querySelectorAll(
 
 
 // IMPORTANT:
-// Add to Cart and Buy Now are already handled
-// by your shared script.js.
-// Do not add duplicate click listeners here.
+// Mobile navbar is handled by shared script.js.
+// Add to Cart and Buy Now are also handled by shared script.js.
+// No duplicate listeners are added here.

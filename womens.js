@@ -1,91 +1,71 @@
-
 // =====================================
-// AYVEX MEN'S WATCHES JAVASCRIPT
+// AYVEX WOMEN'S WATCHES JAVASCRIPT
 // =====================================
 
 
 // ================= PRODUCT SEARCH =================
 
-const mensSearchInput = document.getElementById("search-input");
-const mensSearchButton = document.getElementById("search-submit");
+const womensSearchInput = document.getElementById("search-input");
+const womensSearchButton = document.getElementById("search-submit");
 
-function searchMensWatches() {
+function searchWomensWatches() {
 
-    const searchValue = mensSearchInput.value
+    if (!womensSearchInput) return;
+
+    const searchValue = womensSearchInput.value
         .toLowerCase()
         .trim();
 
     const watchCards = document.querySelectorAll(
-        ".mens-watches-grid .trending-card"
+        ".womens-watches-grid .trending-card"
     );
 
     watchCards.forEach(card => {
 
         const productName = card.innerText.toLowerCase();
 
-        if (productName.includes(searchValue)) {
-            card.style.display = "";
-        } else {
-            card.style.display = "none";
-        }
+        card.style.display = productName.includes(searchValue)
+            ? ""
+            : "none";
 
     });
 
 }
 
 
-// SEARCH BUTTON
+// ================= SEARCH BUTTON =================
 
-mensSearchButton?.addEventListener("click", function(event) {
+womensSearchButton?.addEventListener("click", function(event) {
 
     event.preventDefault();
-    searchMensWatches();
+    searchWomensWatches();
 
 });
 
 
-// LIVE SEARCH
+// ================= LIVE SEARCH =================
 
-mensSearchInput?.addEventListener("input", searchMensWatches);
+womensSearchInput?.addEventListener("input", searchWomensWatches);
 
 
-// ENTER KEY SEARCH
+// ================= ENTER KEY SEARCH =================
 
-mensSearchInput?.addEventListener("keydown", function(event) {
+womensSearchInput?.addEventListener("keydown", function(event) {
 
     if (event.key === "Enter") {
+
         event.preventDefault();
-        searchMensWatches();
+        searchWomensWatches();
+
     }
 
 });
 
 
-// ================= MOBILE NAVBAR =================
-
-const mensMenuBtn = document.getElementById("menu-btn");
-const mensMainNav = document.getElementById("main-nav");
-
-if (mensMenuBtn && mensMainNav) {
-
-    mensMenuBtn.addEventListener("click", function() {
-
-        const opened = mensMainNav.classList.toggle("show");
-
-        mensMenuBtn.setAttribute(
-            "aria-expanded",
-            String(opened)
-        );
-
-    });
-
-}
-
-
-// ================= PRODUCT CARD CHECK =================
+// ================= PRODUCT BUTTON CHECK =================
 
 document.querySelectorAll(
-    ".mens-watches-grid .trending-card"
+    ".womens-watches-grid .trending-card"
 ).forEach(card => {
 
     const cartButton = card.querySelector(".trending-cart-btn");
@@ -99,6 +79,6 @@ document.querySelectorAll(
 
 
 // IMPORTANT:
-// Add to Cart and Buy Now are already handled
-// by your shared script.js.
-// Do not add duplicate click listeners here.
+// Mobile navbar is handled by shared script.js.
+// Add to Cart and Buy Now are also handled by shared script.js.
+// No duplicate listeners are added here.

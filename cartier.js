@@ -1,8 +1,7 @@
-
 (function () {
 
 /* =================================
-   CARTIER PRODUCTS
+   CARTIER PRODUCTS - 15 WATCHES
 ================================= */
 
 const cartierProducts = [
@@ -21,9 +20,7 @@ const cartierProducts = [
     { id: 512, number: "12", name: "Ballon Bleu de Cartier watch", category: "women", price: 257000, image: "Ballon Bleu de Cartier watch   hjjj78181" },
     { id: 513, number: "13", name: "Santos-Dumont watch", category: "men", price: 7350, image: "Santos-Dumont watch jh6777" },
     { id: 514, number: "14", name: "Tank Américaine watch", category: "women", price: 5700, image: "hdhgdegdge" },
-    { id: 515, number: "15", name: "Santos-Dumont watch", category: "men", price: 49300, image: "Santos-Dumont watch hg1222"
-
-    }
+    { id: 515, number: "15", name: "Santos-Dumont watch", category: "men", price: 49300, image: "Santos-Dumont watch hg1222" }
 
 ];
 
@@ -35,6 +32,7 @@ const cartierProducts = [
 const cartierGrid = document.getElementById("cartier-products-grid");
 const cartierResultCount = document.getElementById("cartier-result-count");
 const cartierNoResults = document.getElementById("cartier-no-results");
+
 const cartierSort = document.getElementById("cartier-sort");
 const cartierSearchInput = document.getElementById("search-input");
 
@@ -63,7 +61,7 @@ function displayCartierProducts() {
     if (currentSearch.trim() !== "") {
 
         filteredProducts = filteredProducts.filter(product =>
-            product.name.toLowerCase().includes(currentSearch.toLowerCase())
+            product.name.toLowerCase().includes(currentSearch.trim().toLowerCase())
         );
 
     }
@@ -191,7 +189,7 @@ cartierSort?.addEventListener("change", displayCartierProducts);
 
 
 /* =================================
-   SEARCH
+   SEARCH INPUT
 ================================= */
 
 if (cartierSearchInput) {
@@ -207,14 +205,15 @@ if (cartierSearchInput) {
 }
 
 
-/* SEARCH BUTTON */
+/* =================================
+   SEARCH BUTTON
+================================= */
 
 document.addEventListener("click", function (event) {
 
     if (event.target.closest("#search-submit")) {
 
         event.preventDefault();
-        event.stopImmediatePropagation();
 
         currentSearch = cartierSearchInput?.value || "";
 
@@ -228,7 +227,9 @@ document.addEventListener("click", function (event) {
 }, true);
 
 
-/* SEARCH ENTER */
+/* =================================
+   SEARCH ENTER
+================================= */
 
 document.addEventListener("keydown", function (event) {
 
@@ -238,7 +239,6 @@ document.addEventListener("keydown", function (event) {
     ) {
 
         event.preventDefault();
-        event.stopImmediatePropagation();
 
         currentSearch = cartierSearchInput?.value || "";
 
@@ -264,6 +264,8 @@ if (cartierGrid) {
 
         if (!button) return;
 
+        event.preventDefault();
+
         const productId = Number(button.dataset.productId);
 
         const product = cartierProducts.find(item =>
@@ -275,11 +277,13 @@ if (cartierGrid) {
         if (typeof window.addProductToCart === "function") {
 
             window.addProductToCart({
+
                 id: product.id,
                 name: product.name,
                 price: product.price,
                 image: product.image,
                 quantity: 1
+
             });
 
         } else {
@@ -304,6 +308,8 @@ if (cartierGrid) {
         const button = event.target.closest(".cartier-buy-now");
 
         if (!button) return;
+
+        event.preventDefault();
 
         const productId = Number(button.dataset.productId);
 

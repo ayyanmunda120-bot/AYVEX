@@ -1,4 +1,3 @@
-
 (function () {
 
 /* =================================
@@ -33,6 +32,7 @@ const tissotProducts = [
 const tissotGrid = document.getElementById("tissot-products-grid");
 const tissotResultCount = document.getElementById("tissot-result-count");
 const tissotNoResults = document.getElementById("tissot-no-results");
+
 const tissotSort = document.getElementById("tissot-sort");
 const tissotSearchInput = document.getElementById("search-input");
 
@@ -61,29 +61,37 @@ function displayTissotProducts() {
     if (currentSearch.trim() !== "") {
 
         filteredProducts = filteredProducts.filter(product =>
-            product.name.toLowerCase().includes(currentSearch.toLowerCase())
+            product.name.toLowerCase().includes(currentSearch.trim().toLowerCase())
         );
 
     }
 
     if (tissotSort?.value === "low") {
+
         filteredProducts.sort((a, b) => a.price - b.price);
+
     }
 
     if (tissotSort?.value === "high") {
+
         filteredProducts.sort((a, b) => b.price - a.price);
+
     }
 
     tissotGrid.innerHTML = "";
 
     if (tissotResultCount) {
+
         tissotResultCount.textContent =
             `Showing ${filteredProducts.length} Tissot watches`;
+
     }
 
     if (tissotNoResults) {
+
         tissotNoResults.style.display =
             filteredProducts.length === 0 ? "block" : "none";
+
     }
 
     filteredProducts.forEach(product => {
@@ -206,7 +214,6 @@ document.addEventListener("click", function (event) {
     if (event.target.closest("#search-submit")) {
 
         event.preventDefault();
-        event.stopImmediatePropagation();
 
         currentSearch = tissotSearchInput?.value || "";
 
@@ -232,7 +239,6 @@ document.addEventListener("keydown", function (event) {
     ) {
 
         event.preventDefault();
-        event.stopImmediatePropagation();
 
         currentSearch = tissotSearchInput?.value || "";
 
@@ -258,6 +264,8 @@ if (tissotGrid) {
 
         if (!button) return;
 
+        event.preventDefault();
+
         const productId = Number(button.dataset.productId);
 
         const product = tissotProducts.find(item =>
@@ -269,11 +277,13 @@ if (tissotGrid) {
         if (typeof window.addProductToCart === "function") {
 
             window.addProductToCart({
+
                 id: product.id,
                 name: product.name,
                 price: product.price,
                 image: product.image,
                 quantity: 1
+
             });
 
         } else {
@@ -298,6 +308,8 @@ if (tissotGrid) {
         const button = event.target.closest(".tissot-buy-now");
 
         if (!button) return;
+
+        event.preventDefault();
 
         const productId = Number(button.dataset.productId);
 

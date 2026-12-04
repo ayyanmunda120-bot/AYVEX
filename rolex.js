@@ -1,6 +1,5 @@
-
 /* =================================
-   ROLEX PRODUCTS - 20 WATCHES
+   ROLEX PRODUCTS - 17 WATCHES
 ================================= */
 
 const rolexProducts = [
@@ -166,13 +165,17 @@ const rolexProducts = [
 ================================= */
 
 const rolexGrid = document.getElementById("rolex-products-grid");
+
 const rolexResultCount = document.getElementById("rolex-result-count");
+
 const rolexNoResults = document.getElementById("rolex-no-results");
 
 const rolexSort = document.getElementById("rolex-sort");
+
 const rolexSearchInput = document.getElementById("search-input");
 
 let currentCategory = "all";
+
 let currentSearch = "";
 
 
@@ -189,6 +192,7 @@ function displayRolexProducts() {
 
     let filteredProducts = [...rolexProducts];
 
+
     // MEN / WOMEN FILTER
 
     if (currentCategory !== "all") {
@@ -199,7 +203,8 @@ function displayRolexProducts() {
 
     }
 
-    // NAVBAR SEARCH FILTER
+
+    // SEARCH FILTER
 
     if (currentSearch.trim() !== "") {
 
@@ -208,6 +213,7 @@ function displayRolexProducts() {
         );
 
     }
+
 
     // PRICE SORTING
 
@@ -223,7 +229,13 @@ function displayRolexProducts() {
 
     }
 
+
+    // CLEAR OLD PRODUCTS
+
     rolexGrid.innerHTML = "";
+
+
+    // RESULT COUNT
 
     if (rolexResultCount) {
 
@@ -232,12 +244,16 @@ function displayRolexProducts() {
 
     }
 
+
+    // NO RESULTS
+
     if (rolexNoResults) {
 
         rolexNoResults.style.display =
             filteredProducts.length === 0 ? "block" : "none";
 
     }
+
 
     // PRODUCT CARDS
 
@@ -246,6 +262,7 @@ function displayRolexProducts() {
         const priceText = product.price > 0
             ? `Rs. ${product.price.toLocaleString("en-PK")}`
             : "Price on request";
+
 
         rolexGrid.innerHTML += `
 
@@ -265,6 +282,7 @@ function displayRolexProducts() {
 
                 </div>
 
+
                 <div class="rolex-product-info">
 
                     <span>ROLEX COLLECTION</span>
@@ -277,15 +295,18 @@ function displayRolexProducts() {
                         ${priceText}
                     </div>
 
+
                     <div class="rolex-product-actions">
 
                         <button
+                            type="button"
                             class="rolex-add-cart"
                             data-product-id="${product.id}">
                             Add to Cart
                         </button>
 
                         <button
+                            type="button"
                             class="rolex-buy-now"
                             data-product-id="${product.id}">
                             Buy Now
@@ -310,7 +331,9 @@ function displayRolexProducts() {
 
 document.querySelectorAll(".filter-btn").forEach(button => {
 
-    button.addEventListener("click", function () {
+    button.addEventListener("click", function (event) {
+
+        event.preventDefault();
 
         document.querySelectorAll(".filter-btn").forEach(btn => {
 
@@ -349,14 +372,15 @@ rolexSearchInput?.addEventListener("input", function () {
 });
 
 
-// SEARCH BUTTON
+/* =================================
+   SEARCH BUTTON
+================================= */
 
 document.addEventListener("click", function (event) {
 
     if (event.target.closest("#search-submit")) {
 
         event.preventDefault();
-        event.stopImmediatePropagation();
 
         currentSearch = rolexSearchInput?.value || "";
 
@@ -367,7 +391,9 @@ document.addEventListener("click", function (event) {
 }, true);
 
 
-// SEARCH ENTER KEY
+/* =================================
+   SEARCH ENTER KEY
+================================= */
 
 document.addEventListener("keydown", function (event) {
 
@@ -377,7 +403,6 @@ document.addEventListener("keydown", function (event) {
     ) {
 
         event.preventDefault();
-        event.stopImmediatePropagation();
 
         currentSearch = rolexSearchInput?.value || "";
 
@@ -400,6 +425,8 @@ if (rolexGrid) {
 
         if (!cartButton) return;
 
+        event.preventDefault();
+
         const productId = Number(cartButton.dataset.productId);
 
         const product = rolexProducts.find(item =>
@@ -408,14 +435,20 @@ if (rolexGrid) {
 
         if (!product) return;
 
-        if (typeof addProductToCart === "function") {
 
-            addProductToCart({
+        if (typeof window.addProductToCart === "function") {
+
+            window.addProductToCart({
 
                 id: product.id,
+
                 name: product.name,
+
                 price: product.price,
-                image: product.image
+
+                image: product.image,
+
+                quantity: 1
 
             });
 
@@ -442,6 +475,8 @@ if (rolexGrid) {
 
         if (!buyButton) return;
 
+        event.preventDefault();
+
         const productId = Number(buyButton.dataset.productId);
 
         const product = rolexProducts.find(item =>
@@ -450,16 +485,23 @@ if (rolexGrid) {
 
         if (!product) return;
 
+
         // SELECTED PRODUCT DETAILS
 
         const params = new URLSearchParams();
 
         params.set("product", product.name);
+
         params.set("price", product.price);
+
         params.set("image", product.image);
+
+
+        // CHECKOUT URL
 
         const checkoutURL =
             "order.html?" + params.toString();
+
 
         // LOGIN PROTECTION
 
