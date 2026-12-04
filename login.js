@@ -7,7 +7,8 @@ import {
     GoogleAuthProvider,
     signInWithPopup,
     updateProfile,
-    sendPasswordResetEmail
+    sendPasswordResetEmail,
+    onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 
@@ -37,6 +38,7 @@ const googleBtn = document.getElementById("google-btn");
 const facebookBtn = document.getElementById("facebook-btn");
 
 let signupMode = false;
+let authCheckComplete = false;
 
 
 // ================= SAFE REDIRECT =================
@@ -159,21 +161,41 @@ function getErrorMessage(error) {
 }
 
 
+// ================= CHECK EXISTING LOGIN =================
+
+onAuthStateChanged(auth, (user) => {
+
+    if (user && !authCheckComplete) {
+
+        authCheckComplete = true;
+        redirectAfterLogin();
+        return;
+
+    }
+
+    authCheckComplete = true;
+
+});
+
+
 // ================= EMAIL SIGNUP / LOGIN =================
 
 form.addEventListener("submit", async (event) => {
 
     event.preventDefault();
 
+    if (!authCheckComplete) {
+        showMessage("Please wait...");
+        return;
+    }
+
     const email = emailInput.value.trim();
     const password = passwordInput.value;
     const fullName = nameInput.value.trim();
 
     if (signupMode && password !== confirmInput.value) {
-
         showMessage("Passwords do not match.", true);
         return;
-
     }
 
     submitBtn.disabled = true;
@@ -193,8 +215,6 @@ form.addEventListener("submit", async (event) => {
                 displayName: fullName
             });
 
-            showMessage("Account created successfully!");
-
         } else {
 
             await signInWithEmailAndPassword(
@@ -203,9 +223,9 @@ form.addEventListener("submit", async (event) => {
                 password
             );
 
-            showMessage("Login successful!");
-
         }
+
+        showMessage("Login successful!");
 
         redirectAfterLogin();
 
@@ -226,6 +246,11 @@ form.addEventListener("submit", async (event) => {
 
 googleBtn.addEventListener("click", async () => {
 
+    if (!authCheckComplete) {
+        showMessage("Please wait...");
+        return;
+    }
+
     googleBtn.disabled = true;
     showMessage("Connecting to Google...");
 
@@ -238,8 +263,6 @@ googleBtn.addEventListener("click", async () => {
         });
 
         await signInWithPopup(auth, provider);
-
-        showMessage("Google login successful!");
 
         redirectAfterLogin();
 
@@ -270,11 +293,9 @@ forgotBtn.addEventListener("click", async () => {
     const email = emailInput.value.trim();
 
     if (!email) {
-
         showMessage("Enter your email address first.", true);
         emailInput.focus();
         return;
-
     }
 
     try {
