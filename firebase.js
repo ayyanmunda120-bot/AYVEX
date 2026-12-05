@@ -22,3 +22,4 @@ const app = getApps().length
 export const auth = getAuth(app);
 
 export default app;
+const SITE_BASE = "/AYVEX/";

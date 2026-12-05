@@ -5,76 +5,119 @@ import {
     onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
+// =====================================
+// AYVEX AUTHENTICATION GUARD
+// =====================================
 
-// ================= AYVEX AUTH GUARD =================
-
-// Firebase login status check
 let currentUser = null;
-let authLoaded = false;
-
+let authChecked = false;
 let resolveAuth;
 
 const authReady = new Promise(resolve => {
     resolveAuth = resolve;
 });
 
+// =====================================
+// WEBSITE BASE URL
+// =====================================
 
-// ================= CHECK LOGIN STATUS =================
+const SITE_BASE = "/AYVEX/";
+
+function getSiteURL(fileName) {
+    return new URL(SITE_BASE + fileName, window.location.origin);
+}
+
+// =====================================
+// CHECK FIREBASE LOGIN STATUS
+// =====================================
 
 onAuthStateChanged(auth, user => {
 
     currentUser = user;
-    authLoaded = true;
 
-    resolveAuth(user);
+    if (!authChecked) {
+        authChecked = true;
+        resolveAuth(user);
+    }
 
 });
 
+// =====================================
+// SAFE REDIRECT URL
+// =====================================
 
-// ================= LOGIN REDIRECT =================
+function getSafeURL(targetURL) {
+
+    try {
+        const url = new URL(targetURL, window.location.origin);
+
+        if (url.origin !== window.location.origin) {
+            return null;
+        }
+
+        if (!url.pathname.startsWith(SITE_BASE)) {
+            return null;
+        }
+
+        return url.href;
+
+    } catch (error) {
+        console.error("AYVEX: Invalid URL", error);
+        return null;
+    }
+}
+
+// =====================================
+// REDIRECT TO LOGIN
+// =====================================
 
 function redirectToLogin(targetURL) {
 
-    const loginURL = new URL("login.html", window.location.href);
+    const safeURL = getSafeURL(targetURL);
 
-    loginURL.searchParams.set("returnTo", targetURL);
+    if (!safeURL) {
+        console.error("AYVEX: Unsafe return URL blocked.");
+        return;
+    }
 
-    window.location.href = loginURL.href;
+    const loginURL = getSiteURL("login.html");
 
+    loginURL.searchParams.set("returnTo", safeURL);
+
+    window.location.replace(loginURL.href);
 }
 
-
-// ================= PROTECTED ACTION =================
+// =====================================
+// BUY NOW PROTECTION
+// =====================================
 
 window.ayvexHandleProtectedAction = async function(targetURL) {
 
-    // Wait until Firebase checks login status
     await authReady;
 
-    // Prevent external website redirects
-    const safeURL = new URL(targetURL, window.location.href);
+    const checkoutURL = getSafeURL(targetURL);
 
-    if (safeURL.origin !== window.location.origin) {
-        console.error("AYVEX: Invalid redirect URL.");
+    if (!checkoutURL) {
+        console.error("AYVEX: Invalid checkout URL.");
         return;
     }
 
     if (currentUser) {
 
-        // Logged-in user continues directly
-        window.location.href = safeURL.href;
+        // Already logged in: direct checkout
+        window.location.assign(checkoutURL);
 
     } else {
 
-        // Guest must login first
-        redirectToLogin(safeURL.href);
+        // Guest: login/signup first
+        redirectToLogin(checkoutURL);
 
     }
-
 };
 
-
-// ================= PROTECT ORDER PAGE =================
+// =====================================
+// PROTECT ORDER PAGE
+// =====================================
 
 async function protectOrderPage() {
 
@@ -95,27 +138,24 @@ async function protectOrderPage() {
             window.location.hash;
 
         redirectToLogin(returnURL);
-
     }
-
 }
 
-
-// ================= START PROTECTION =================
-
-protectOrderPage();
-
-
-// ================= GLOBAL AUTH STATUS =================
+// =====================================
+// GLOBAL AUTH FUNCTIONS
+// =====================================
 
 window.ayvexAuthReady = authReady;
 
 window.ayvexGetCurrentUser = async function() {
-
     await authReady;
-
     return currentUser;
-
 };
 
-console.log("AYVEX Authentication Guard Loaded");
+// =====================================
+// START
+// =====================================
+
+protectOrderPage();
+
+console.log("AYVEX Authentication Guard Ready");
