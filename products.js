@@ -1,4 +1,8 @@
 
+// ==========================================
+// AYVEX - ALL PRODUCTS
+// ==========================================
+
 const products = [
 
     { id: 1, name: "Royal Black", category: "men", description: "Classic black luxury watch", price: 18500, image: "Polaris Date" },
@@ -63,14 +67,28 @@ const products = [
 
 ];
 
+
+// ==========================================
+// ELEMENTS
+// ==========================================
+
 const grid = document.getElementById("products-grid");
 const count = document.getElementById("products-count");
 const sortSelect = document.getElementById("price-sort");
 const categoryButtons = document.querySelectorAll(".category-btn");
 
-let currentCategory = "all";
+// Unique names to avoid conflict with script.js
+const productsSearchInput = document.getElementById("search-input");
+const productsSearchSubmit = document.getElementById("search-submit");
 
+let currentCategory = "all";
+let currentSearch = "";
+
+
+// ==========================================
 // DISPLAY PRODUCTS
+// ==========================================
+
 function renderProducts() {
 
     if (!grid) {
@@ -80,72 +98,131 @@ function renderProducts() {
 
     let visibleProducts = [...products];
 
+    // CATEGORY FILTER
     if (currentCategory !== "all") {
+
         visibleProducts = visibleProducts.filter(
             product => product.category === currentCategory
         );
+
     }
 
+    // SEARCH FILTER
+    if (currentSearch.trim() !== "") {
+
+        const searchText = currentSearch.toLowerCase().trim();
+
+        visibleProducts = visibleProducts.filter(product => {
+
+            const name = product.name.toLowerCase();
+            const category = product.category.toLowerCase();
+            const description = product.description.toLowerCase();
+            const price = String(product.price);
+
+            return (
+                name.includes(searchText) ||
+                category.includes(searchText) ||
+                description.includes(searchText) ||
+                price.includes(searchText)
+            );
+
+        });
+
+    }
+
+    // PRICE LOW TO HIGH
     if (sortSelect?.value === "low") {
+
         visibleProducts.sort((a, b) => a.price - b.price);
+
     }
 
+    // PRICE HIGH TO LOW
     if (sortSelect?.value === "high") {
+
         visibleProducts.sort((a, b) => b.price - a.price);
+
     }
 
+    // CLEAR PRODUCTS
     grid.innerHTML = "";
 
-    visibleProducts.forEach(product => {
+    // NO PRODUCTS FOUND
+    if (visibleProducts.length === 0) {
 
-        const card = document.createElement("div");
-        card.className = "product-card";
-
-        card.innerHTML = `
-            <div class="product-image">
-                <img
-                    src="${product.image}"
-                    alt="${product.name}"
-                    onerror="this.onerror=null; this.src='https://placehold.co/500x500/f5f5f5/222?text=AYVEX+WATCH';"
-                >
-            </div>
-
-            <span class="product-category">${product.category}</span>
-
-            <h3 class="product-name">${product.name}</h3>
-
-            <p class="product-description">${product.description}</p>
-
-            <p class="product-price">
-                Rs. ${product.price.toLocaleString("en-PK")}
-            </p>
-
-            <div class="product-actions">
-                <button class="add-cart-btn" data-add="${product.id}">
-                    ADD TO CART
-                </button>
-
-                <button class="buy-now-btn" data-buy="${product.id}">
-                    BUY NOW
-                </button>
+        grid.innerHTML = `
+            <div class="no-products">
+                <h3>No Watches Found</h3>
+                <p>Try searching with another product name.</p>
             </div>
         `;
 
-        grid.appendChild(card);
+    } else {
 
-    });
+        visibleProducts.forEach(product => {
 
-    if (count) {
-        count.textContent = `Showing ${visibleProducts.length} watches`;
+            const card = document.createElement("div");
+            card.className = "product-card";
+
+            card.innerHTML = `
+                <div class="product-image">
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                        onerror="this.onerror=null; this.src='https://placehold.co/500x500/f5f5f5/222?text=AYVEX+WATCH';"
+                    >
+                </div>
+
+                <span class="product-category">${product.category}</span>
+
+                <h3 class="product-name">${product.name}</h3>
+
+                <p class="product-description">${product.description}</p>
+
+                <p class="product-price">
+                    Rs. ${product.price.toLocaleString("en-PK")}
+                </p>
+
+                <div class="product-actions">
+
+                    <button class="add-cart-btn" data-add="${product.id}">
+                        ADD TO CART
+                    </button>
+
+                    <button class="buy-now-btn" data-buy="${product.id}">
+                        BUY NOW
+                    </button>
+
+                </div>
+            `;
+
+            grid.appendChild(card);
+
+        });
+
     }
+
+    // PRODUCT COUNT
+    if (count) {
+
+        count.textContent = `Showing ${visibleProducts.length} watches`;
+
+    }
+
 }
 
+
+// ==========================================
 // CATEGORY FILTER
+// ==========================================
+
 categoryButtons.forEach(button => {
 
     button.addEventListener("click", function () {
 
-        categoryButtons.forEach(btn => btn.classList.remove("active"));
+        categoryButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
 
         this.classList.add("active");
 
@@ -157,10 +234,63 @@ categoryButtons.forEach(button => {
 
 });
 
+
+// ==========================================
 // PRICE SORT
+// ==========================================
+
 sortSelect?.addEventListener("change", renderProducts);
 
+
+// ==========================================
+// SEARCH AS YOU TYPE
+// ==========================================
+
+productsSearchInput?.addEventListener("input", function () {
+
+    currentSearch = this.value;
+
+    renderProducts();
+
+});
+
+
+// ==========================================
+// SEARCH BUTTON
+// ==========================================
+
+productsSearchSubmit?.addEventListener("click", function () {
+
+    if (!productsSearchInput) return;
+
+    currentSearch = productsSearchInput.value;
+
+    renderProducts();
+
+});
+
+
+// ==========================================
+// SEARCH WITH ENTER
+// ==========================================
+
+productsSearchInput?.addEventListener("keydown", function (event) {
+
+    if (event.key === "Enter") {
+
+        currentSearch = this.value;
+
+        renderProducts();
+
+    }
+
+});
+
+
+// ==========================================
 // ADD TO CART + BUY NOW
+// ==========================================
+
 if (grid) {
 
     grid.addEventListener("click", function (event) {
@@ -176,10 +306,13 @@ if (grid) {
             );
 
             if (product) {
+
                 addProductToCart(product);
+
             }
 
             return;
+
         }
 
         // BUY NOW
@@ -191,16 +324,22 @@ if (grid) {
 
             if (product) {
 
-                const checkoutURL = new URL("order.html", window.location.href);
+                const checkoutURL = new URL(
+                    "order.html",
+                    window.location.href
+                );
 
                 checkoutURL.searchParams.set("product", product.name);
                 checkoutURL.searchParams.set("price", product.price);
                 checkoutURL.searchParams.set("image", product.image);
 
-                const targetURL = checkoutURL.pathname + checkoutURL.search;
+                const targetURL =
+                    checkoutURL.pathname + checkoutURL.search;
 
-                // Firebase login protection
-                if (typeof window.ayvexHandleProtectedAction === "function") {
+                // FIREBASE LOGIN PROTECTION
+                if (
+                    typeof window.ayvexHandleProtectedAction === "function"
+                ) {
 
                     window.ayvexHandleProtectedAction(targetURL);
 
@@ -212,21 +351,30 @@ if (grid) {
                 }
 
             }
+
         }
 
     });
 
 }
 
+
+// ==========================================
 // ADD TO CART
+// ==========================================
+
 function addProductToCart(product) {
 
     let cart = [];
 
     try {
+
         cart = JSON.parse(localStorage.getItem("ayvexCart")) || [];
+
     } catch (error) {
+
         cart = [];
+
     }
 
     const existingProduct = cart.find(
@@ -235,7 +383,8 @@ function addProductToCart(product) {
 
     if (existingProduct) {
 
-        existingProduct.quantity = (Number(existingProduct.quantity) || 1) + 1;
+        existingProduct.quantity =
+            (Number(existingProduct.quantity) || 1) + 1;
 
         existingProduct.image = product.image;
         existingProduct.price = product.price;
@@ -244,11 +393,13 @@ function addProductToCart(product) {
     } else {
 
         cart.push({
+
             id: product.id,
             name: product.name,
             price: product.price,
             image: product.image,
             quantity: 1
+
         });
 
     }
@@ -261,28 +412,46 @@ function addProductToCart(product) {
 
 }
 
+
+// ==========================================
 // UPDATE BAG COUNT
+// ==========================================
+
 function updateBagCount() {
 
     let cart = [];
 
     try {
+
         cart = JSON.parse(localStorage.getItem("ayvexCart")) || [];
+
     } catch (error) {
+
         cart = [];
+
     }
 
     const total = cart.reduce(
+
         (sum, item) => sum + (Number(item.quantity) || 1),
+
         0
+
     );
 
     document.querySelectorAll(".bag-count").forEach(element => {
+
         element.textContent = total;
+
     });
 
 }
 
+
+// ==========================================
 // INITIAL DISPLAY
+// ==========================================
+
 renderProducts();
+
 updateBagCount();
