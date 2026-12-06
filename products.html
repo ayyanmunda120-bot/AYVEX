@@ -79,7 +79,12 @@
 
         <div class="nav-icons">
 
-            <button class="nav-icon search-btn" id="search-btn" aria-label="Search">
+            <button
+                type="button"
+                class="nav-icon search-btn"
+                id="search-btn"
+                aria-label="Open Search"
+            >
                 <i class="bi bi-search"></i>
             </button>
 
@@ -91,24 +96,47 @@
 
             <span class="icon-divider"></span>
 
-            <button class="nav-icon bag-icon" aria-label="Shopping Bag">
+            <button
+                type="button"
+                class="nav-icon bag-icon"
+                aria-label="Shopping Bag"
+            >
                 <i class="bi bi-bag"></i>
                 <span class="bag-count">0</span>
             </button>
 
         </div>
 
-        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <button
+            type="button"
+            class="menu-btn"
+            id="menu-btn"
+            aria-label="Open menu"
+            aria-expanded="false"
+        >
             <i class="bi bi-list"></i>
         </button>
 
     </div>
 
+    <!-- SEARCH BOX -->
     <div class="search-box" id="search-box">
-        <input type="text" placeholder="Search luxury watches..." id="search-input">
-        <button id="search-submit" aria-label="Submit search">
+
+        <input
+            type="search"
+            placeholder="Search luxury watches..."
+            id="search-input"
+            autocomplete="off"
+        >
+
+        <button
+            type="button"
+            id="search-submit"
+            aria-label="Submit search"
+        >
             <i class="bi bi-search"></i>
         </button>
+
     </div>
 
 </header>
@@ -138,15 +166,15 @@
 
         <div class="category-filters">
 
-            <button class="category-btn" data-category="men">
+            <button type="button" class="category-btn" data-category="men">
                 MEN
             </button>
 
-            <button class="category-btn" data-category="women">
+            <button type="button" class="category-btn" data-category="women">
                 WOMEN
             </button>
 
-            <button class="category-btn" data-category="kids">
+            <button type="button" class="category-btn" data-category="kids">
                 KIDS
             </button>
 
@@ -164,7 +192,6 @@
         Showing 30 watches
     </p>
 
-    <!-- ALL PRODUCT DIVS WILL BE CREATED BY JAVASCRIPT -->
     <div class="products-grid" id="products-grid"></div>
 
 </section>
@@ -266,7 +293,7 @@
 
     <div class="cart-header">
         <h2>Shopping Bag</h2>
-        <button id="close-cart" aria-label="Close Cart">&times;</button>
+        <button type="button" id="close-cart" aria-label="Close Cart">&times;</button>
     </div>
 
     <div class="cart-items" id="cart-items">
@@ -280,7 +307,7 @@
             <strong id="cart-subtotal">Rs. 0</strong>
         </div>
 
-        <button class="checkout-btn" id="checkout-btn">
+        <button type="button" class="checkout-btn" id="checkout-btn">
             Proceed to Checkout
         </button>
 
@@ -288,6 +315,7 @@
 
 </div>
 
+<!-- JAVASCRIPT -->
 <script src="script.js"></script>
 <script src="products.js"></script>
 
